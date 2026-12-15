@@ -1,0 +1,6 @@
+{
+  "name": "LEMBAOFFIAL",
+  "description": "Mobile Legends: Bang Bang (5v5) esports tournament platform with team registration, UPI payment verification, leaderboards, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

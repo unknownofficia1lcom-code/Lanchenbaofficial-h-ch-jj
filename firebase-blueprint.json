@@ -1,0 +1,301 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated player profile and MLBB details; cannot self-assign admin privileges.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "description": "Verified Google account email" },
+        "displayName": { "type": "string", "description": "Player or team captain name" },
+        "mobileNumber": { "type": "string", "description": "Contact mobile number" },
+        "mlbbUserId": { "type": "string", "description": "Mobile Legends: Bang Bang User ID (Server)" },
+        "address": { "type": "string", "description": "Player city or address" },
+        "defaultTeamName": { "type": "string", "description": "Default squad name" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": ["userId", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "Administrator": {
+      "title": "Administrator",
+      "description": "Role-based access record granting Admin Dashboard authority.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Admin user UID" },
+        "email": { "type": "string", "description": "Admin email" },
+        "displayName": { "type": "string", "description": "Admin display name" },
+        "assignedBy": { "type": "string", "description": "UID of assigning admin" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" }
+      },
+      "required": ["uid", "email", "displayName", "assignedBy", "createdAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Mobile Legends: Bang Bang (5 VS 5) esports tournament.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "gameName": { "type": "string", "enum": ["Mobile Legends: Bang Bang"] },
+        "bannerData": { "type": "string", "description": "Preset key, HTTPS URL, or compressed JPEG base64 URI" },
+        "tournamentDate": { "type": "string" },
+        "registrationDeadline": { "type": "string" },
+        "matchFormat": { "type": "string", "enum": ["5 VS 5"] },
+        "maxSlots": { "type": "integer" },
+        "availableSlots": { "type": "integer" },
+        "entryFee": { "type": "integer" },
+        "prizePool": { "type": "string" },
+        "rules": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["Upcoming", "Registration Open", "Registration Closed", "Ongoing", "Completed"]
+        },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "gameName",
+        "bannerData",
+        "tournamentDate",
+        "registrationDeadline",
+        "matchFormat",
+        "maxSlots",
+        "availableSlots",
+        "entryFee",
+        "prizePool",
+        "rules",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "MLBB 5v5 squad profile owned by a team captain.",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "teamName": { "type": "string" },
+        "leaderName": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "mlbbUserId": { "type": "string" },
+        "address": { "type": "string" },
+        "members": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "teamName",
+        "leaderName",
+        "mobileNumber",
+        "mlbbUserId",
+        "address",
+        "members",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Tournament registration keyed deterministically by tournamentId__teamSlug to block duplicates.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tournamentId": { "type": "string" },
+        "tournamentName": { "type": "string" },
+        "teamId": { "type": "string" },
+        "teamName": { "type": "string" },
+        "registrationCode": { "type": "string" },
+        "leaderName": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "mlbbUserId": { "type": "string" },
+        "address": { "type": "string" },
+        "members": { "type": "array" },
+        "registrationStatus": { "type": "string", "enum": ["Pending", "Approved", "Rejected"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Verified", "Rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "tournamentId",
+        "tournamentName",
+        "teamId",
+        "teamName",
+        "registrationCode",
+        "leaderName",
+        "mobileNumber",
+        "mlbbUserId",
+        "address",
+        "members",
+        "registrationStatus",
+        "paymentStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "UPI payment proof submission linked to a registration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "registrationId": { "type": "string" },
+        "tournamentId": { "type": "string" },
+        "tournamentName": { "type": "string" },
+        "teamName": { "type": "string" },
+        "amount": { "type": "integer" },
+        "upiIdUsed": { "type": "string" },
+        "transactionRef": { "type": "string" },
+        "screenshotData": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Verified", "Rejected"] },
+        "reviewedBy": { "type": "string" },
+        "reviewNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "registrationId",
+        "tournamentId",
+        "tournamentName",
+        "teamName",
+        "amount",
+        "upiIdUsed",
+        "transactionRef",
+        "screenshotData",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaymentConfig": {
+      "title": "PaymentConfig",
+      "description": "Admin-configurable UPI payment ID, payee name, QR code, and instructions.",
+      "type": "object",
+      "properties": {
+        "upiId": { "type": "string" },
+        "payeeName": { "type": "string" },
+        "qrImageData": { "type": "string" },
+        "instructions": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["upiId", "payeeName", "qrImageData", "instructions", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Team standing within a tournament leaderboard.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentName": { "type": "string" },
+        "teamName": { "type": "string" },
+        "teamLogoKey": { "type": "string" },
+        "position": { "type": "integer" },
+        "points": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "totalMatches": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "tournamentName",
+        "teamName",
+        "teamLogoKey",
+        "position",
+        "points",
+        "wins",
+        "losses",
+        "totalMatches",
+        "updatedAt"
+      ]
+    },
+    "TournamentResult": {
+      "title": "TournamentResult",
+      "description": "Final podium results for completed MLBB tournaments.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "tournamentName": { "type": "string" },
+        "bannerData": { "type": "string" },
+        "winnerTeam": { "type": "string" },
+        "runnerUpTeam": { "type": "string" },
+        "finalResultSummary": { "type": "string" },
+        "prizePool": { "type": "string" },
+        "tournamentDate": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "tournamentName",
+        "bannerData",
+        "winnerTeam",
+        "runnerUpTeam",
+        "finalResultSummary",
+        "prizePool",
+        "tournamentDate",
+        "updatedAt"
+      ]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Organizer announcement published to the LEMBAOFFIAL Home feed.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "priority": { "type": "string", "enum": ["Normal", "Urgent"] },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "priority", "pinned", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profiles isolated by owner UID or admin."
+    },
+    "/administrators/{adminUid}": {
+      "schema": { "$ref": "#/entities/Administrator" },
+      "description": "Authorized admin registry managed by admins."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "MLBB 5v5 tournaments catalog."
+    },
+    "/teams/{teamId}": {
+      "schema": { "$ref": "#/entities/Team" },
+      "description": "Player-owned squad profiles."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Duplicate-safe tournament registrations."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment screenshot and UTR records."
+    },
+    "/payment_config/{configId}": {
+      "schema": { "$ref": "#/entities/PaymentConfig" },
+      "description": "UPI payment configuration document (default)."
+    },
+    "/leaderboards/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Tournament leaderboard standings."
+    },
+    "/tournament_results/{tournamentId}": {
+      "schema": { "$ref": "#/entities/TournamentResult" },
+      "description": "Completed tournament final podium results."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Official LEMBAOFFIAL announcements."
+    }
+  }
+}
